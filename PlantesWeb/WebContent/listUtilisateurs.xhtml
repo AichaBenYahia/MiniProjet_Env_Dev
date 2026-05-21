@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Liste des Utilisateurs</title>
+    <style>
+        body { font-family: Arial; background: #f0f7f0; padding: 20px; }
+        h1 { color: #2e7d32; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th { background: #4caf50; color: white; padding: 12px; }
+        td { padding: 10px; border-bottom: 1px solid #ddd; text-align: center; }
+        tr:hover { background: #f1f8e9; }
+        .btn { padding: 6px 12px; border-radius: 4px; border: none; cursor: pointer; color: white; }
+        .btn-add { background: #4caf50; padding: 10px 20px; border: none; color: white; border-radius: 6px; cursor: pointer; margin-bottom: 15px; font-size: 16px; }
+        .btn-edit { background: #ff9800; }
+        .btn-del { background: #f44336; }
+        .back { color: #4caf50; text-decoration: none; }
+    </style>
+</h:head>
+<h:body>
+    <h1> Liste des Utilisateurs</h1>
+    <h:link value="← Accueil" outcome="index" styleClass="back"/><br/><br/>
+
+    <h:form>
+        <h:commandButton value=" Ajouter un utilisateur"
+            action="ajouterUtilisateur?faces-redirect=true"
+            styleClass="btn-add"/>
+    </h:form>
+
+    <h:dataTable value="#{utilisateurBean.utilisateurs}" var="u">
+        <h:column><f:facet name="header">ID</f:facet>#{u.id}</h:column>
+        <h:column><f:facet name="header">Nom</f:facet>#{u.nom}</h:column>
+        <h:column><f:facet name="header">Email</f:facet>#{u.email}</h:column>
+        <h:column><f:facet name="header">Rôle</f:facet>#{u.role}</h:column>
+        <h:column>
+            <f:facet name="header">Actions</f:facet>
+            <h:form>
+                <h:commandButton value="Modifier" styleClass="btn btn-edit"
+                    action="#{utilisateurBean.prepareModifier(u)}"/>
+                &#160;
+                <h:commandButton value="Supprimer" styleClass="btn btn-del"
+                    action="#{utilisateurBean.supprimer(u)}"
+                    onclick="return confirm('Confirmer ?')"/>
+            </h:form>
+        </h:column>
+    </h:dataTable>
+</h:body>
+</html>

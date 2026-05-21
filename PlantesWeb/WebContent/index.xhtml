@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+    <title> Gestion des Plantes</title>
+    <style>
+        body { font-family: Arial; background: #f0f7f0; text-align: center; padding: 50px; }
+        h1 { color: #2e7d32; }
+        .btn { display: inline-block; margin: 10px; padding: 15px 30px;
+               background: #4caf50; color: white; border-radius: 8px;
+               text-decoration: none; font-size: 18px; }
+        .btn:hover { background: #388e3c; }
+    </style>
+</h:head>
+<h:body>
+    <h1> Gestion des Plantes</h1>
+    <p>Bienvenue dans l'application de gestion des plantes</p>
+    <h:outputLink value="listCategories.xhtml" styleClass="btn"> Catégories</h:outputLink>
+    <h:outputLink value="listUtilisateurs.xhtml" styleClass="btn"> Utilisateurs</h:outputLink>
+    <h:outputLink value="listPlantes.xhtml" styleClass="btn"> Plantes</h:outputLink>
+</h:body>
+</html>

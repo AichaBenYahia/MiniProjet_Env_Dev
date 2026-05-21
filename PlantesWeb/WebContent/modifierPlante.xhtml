@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Modifier Plante</title>
+    <style>
+        body { font-family: Arial; background: #f0f7f0; padding: 30px; }
+        h1 { color: #2e7d32; }
+        .form-group { margin: 15px 0; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input, select { padding: 8px; width: 300px; border: 1px solid #ccc; border-radius: 4px; }
+        .btn-save { background: #ff9800; color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; }
+        .back { color: #4caf50; }
+    </style>
+</h:head>
+<h:body>
+    <h1> Modifier la Plante</h1>
+    <h:link value="← Retour" outcome="listPlantes" styleClass="back"/><br/><br/>
+
+    <h:form>
+        <div class="form-group">
+            <label>Nom :</label>
+            <h:inputText value="#{planteBean.plante.nom}" required="true"/>
+        </div>
+        <div class="form-group">
+            <label>Type :</label>
+            <h:selectOneMenu value="#{planteBean.plante.type}">
+                <f:selectItem itemValue="Intérieur" itemLabel="Intérieur"/>
+                <f:selectItem itemValue="Extérieur" itemLabel="Extérieur"/>
+                <f:selectItem itemValue="Médicinale" itemLabel="Médicinale"/>
+                <f:selectItem itemValue="Aromatique" itemLabel="Aromatique"/>
+            </h:selectOneMenu>
+        </div>
+        <div class="form-group">
+            <label>Couleur :</label>
+            <h:inputText value="#{planteBean.plante.couleur}"/>
+        </div>
+        <div class="form-group">
+            <label>Prix (DT) :</label>
+            <h:inputText value="#{planteBean.plante.prix}"/>
+        </div>
+        <div class="form-group">
+            <label>Disponible :</label>
+            <h:selectOneMenu value="#{planteBean.plante.disponible}">
+                <f:selectItem itemValue="true" itemLabel="Oui"/>
+                <f:selectItem itemValue="false" itemLabel="Non"/>
+            </h:selectOneMenu>
+        </div>
+        <div class="form-group">
+            <label>Catégorie :</label>
+            <h:selectOneMenu value="#{planteBean.categorieId}">
+                <f:selectItems value="#{planteBean.categories}"
+                    var="cat" itemValue="#{cat.id}" itemLabel="#{cat.nom}"/>
+            </h:selectOneMenu>
+        </div>
+        <div class="form-group">
+            <label>Utilisateur :</label>
+            <h:selectOneMenu value="#{planteBean.utilisateurId}">
+                <f:selectItems value="#{planteBean.utilisateurs}"
+                    var="u" itemValue="#{u.id}" itemLabel="#{u.nom}"/>
+            </h:selectOneMenu>
+        </div>
+        <h:commandButton value="💾 Modifier"
+            action="#{planteBean.modifier()}" styleClass="btn-save"/>
+    </h:form>
+</h:body>
+</html>
